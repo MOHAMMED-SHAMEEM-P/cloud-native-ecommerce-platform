@@ -1,0 +1,47 @@
+
+name: E-Commerce Platform CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    name: Validate and Build - ${{ matrix.service }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - product-service
+          - user-service
+          - order-service
+          - inventory-service
+          - notification-service
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Check Python syntax
+        run: python -m compileall -q services/${{ matrix.service }}/app
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t ecommerce-${{ matrix.service }}:${{ github.sha }} \
+            ./services/${{ matrix.service }}

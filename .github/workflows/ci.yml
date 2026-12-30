@@ -50,6 +50,16 @@ jobs:
         working-directory: services/product-service
         run: python -m pytest -v
 
+      - name: Install User Service test dependencies
+        if: matrix.service == 'user-service'
+        run: |
+          python -m pip install -r services/user-service/requirements.txt
+
+      - name: Run User Service tests
+        if: matrix.service == 'user-service'
+        working-directory: services/user-service
+        run: python -m pytest -v
+
       - name: Build Docker image
         run: |
           docker build \

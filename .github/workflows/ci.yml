@@ -60,6 +60,16 @@ jobs:
         working-directory: services/user-service
         run: python -m pytest -v
 
+      - name: Install Order Service test dependencies
+        if: matrix.service == 'order-service'
+        run: |
+          python -m pip install -r services/order-service/requirements.txt
+
+      - name: Run Order Service tests
+        if: matrix.service == 'order-service'
+        working-directory: services/order-service
+        run: python -m pytest -v
+
       - name: Build Docker image
         run: |
           docker build \

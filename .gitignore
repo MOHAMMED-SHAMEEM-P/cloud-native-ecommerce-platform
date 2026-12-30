@@ -1,0 +1,31 @@
+﻿# Environment files and credentials
+.env
+.env.*
+**/.env
+**/.env.*
+infrastructure/kubernetes/database/postgres-credentials.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+infrastructure/kubernetes/messaging/rabbitmq-credentials.env
+
+infrastructure/kubernetes/application-secrets.env
+
+# Terraform generated files
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

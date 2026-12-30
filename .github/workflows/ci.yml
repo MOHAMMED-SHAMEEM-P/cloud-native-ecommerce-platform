@@ -70,6 +70,16 @@ jobs:
         working-directory: services/order-service
         run: python -m pytest -v
 
+      - name: Install Inventory Service test dependencies
+        if: matrix.service == 'inventory-service'
+        run: |
+          python -m pip install -r services/inventory-service/requirements.txt
+
+      - name: Run Inventory Service tests
+        if: matrix.service == 'inventory-service'
+        working-directory: services/inventory-service
+        run: python -m pytest -v
+
       - name: Build Docker image
         run: |
           docker build \
